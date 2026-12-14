@@ -1,0 +1,21 @@
+name: LowcaEvent
+version: '1.0.0'
+main: pl.eventy.lowca.LowcaEvent
+api-version: '1.21'
+description: Event - losowany gracz z glowingiem, nagroda Vault dla zabojcy
+depend: [Vault]
+softdepend: [Essentials]
+
+commands:
+  lowca:
+    description: Zarzadzanie eventem Lowca
+    usage: /<command> <start|stop|status|reload>
+    aliases: [hunter]
+
+permissions:
+  lowca.admin:
+    description: Dostep do komendy /lowca
+    default: op
+  lowca.exempt:
+    description: Gracz z tym uprawnieniem nie jest losowany na cel
+    default: false

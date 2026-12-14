@@ -1,0 +1,64 @@
+# ===== LowcaEvent - konfiguracja =====
+
+# Domyslna nagroda (Vault) przy /lowca start bez podanej kwoty
+reward: 10000
+
+# Ilu graczy ma byc celami naraz ("zloci gracze"). Kazdy zabity cel = osobna nagroda.
+targets-count: 2
+
+# Minimalna liczba celow potrzebna do startu eventu (np. 1 = wystartuje nawet gdy
+# online jest tylko 1 kandydat, mimo ze targets-count to 2)
+min-players: 1
+
+# Kolor obrysu Glowing (nazwa koloru: gold, red, aqua, green, yellow, light_purple...).
+# Dziala przez druzyne scoreboardu - zmienia tez kolor nicku celu nad glowa i w tabie.
+# Jesli koliduje z pluginami od druzyn/tabu, ustaw use-glow-color: false (obrys bedzie bialy).
+use-glow-color: true
+glow-color: gold
+
+# true  = po zabiciu celu losuje sie nowy, wiec zawsze jest targets-count celow
+# false = zabity cel znika, event konczy sie gdy zginie ostatni
+replace-after-kill: false
+
+# Maksymalny czas trwania eventu w minutach (0 = bez limitu)
+duration-minutes: 0
+
+# Co ile sekund ogłaszac wspolrzedne celu na czacie (0 = wylaczone)
+location-broadcast-seconds: 0
+
+# Co zrobic, gdy cel zginie bez udzialu gracza, wyjdzie z serwera
+# albo zostanie zabity przez swojego alta (to samo IP):
+#   reroll = wylosuj nowy cel, end = zakoncz event
+on-target-lost: reroll
+
+# Nie wyplacaj nagrody, jesli zabojca ma to samo IP co cel (ochrona przed altami).
+# UWAGA: przy testach na jednym komputerze ustaw false.
+block-same-ip: true
+
+# Wiadomosci - format MiniMessage (https://docs.advntr.dev/minimessage/format.html)
+# Dostepne placeholdery: <player> <killer> <amount> <world> <x> <y> <z> <error>
+prefix: "<dark_gray>[<red>Łowca<dark_gray>] <gray>"
+messages:
+  no-permission: "<red>Nie masz uprawnień do tej komendy."
+  usage: "<yellow>Użycie: <white>/lowca start [kwota] [gracz1] [gracz2]...<gray>,<white>/lowca stop<gray>, <white>/lowca status<gray>, <white>/lowca reload"
+  already-running: "<red>Event już trwa. Użyj /lowca stop, aby go zakończyć."
+  not-running: "<red>Event nie jest aktywny."
+  invalid-amount: "<red>Nieprawidłowa kwota (musi być liczbą większą od 0)."
+  player-not-found: "<red>Nie znaleziono tego gracza online."
+  no-candidates: "<red>Za mało kwalifikujących się graczy online, aby wylosować cel."
+  reloaded: "<green>Konfiguracja przeładowana."
+  started: "<yellow>Rozpoczął się event! Złoci gracze: <gold><bold><players><reset><yellow>. Kto zabije któregoś z nich, dostanie <green><amount><yellow>!"
+  new-target: "<yellow>Wylosowano nowy cel: <red><bold><player><reset><yellow>. Nagroda za zabójstwo: <green><amount><yellow>!"
+  target-title: "<red><bold>JESTEŚ CELEM!"
+  target-subtitle: "<gray>Każdy chce Twojej głowy"
+  killed: "<green><killer> <yellow>zabił cel (<red><player><yellow>) i zgarnął <green><amount><yellow>!"
+  natural-death: "<gray>Cel <red><player><gray> zginął bez udziału gracza."
+  same-ip: "<gray>Cel <red><player><gray> zginął z rąk gracza z tym samym IP — zabójstwo się nie liczy."
+  target-quit: "<gray>Cel <red><player><gray> opuścił serwer."
+  no-new-target: "<gray>Brak kandydatów na nowy cel — event zakończony."
+  timeout: "<gray>Czas minął — event zakończony. Pozostałe cele: <gold><players><gray>."
+  stopped: "<gray>Event został zakończony przez administratora."
+  location: "<yellow>Cel <red><player> <yellow>jest w świecie <white><world> <gray>(<white><x>, <y>, <z><gray>)"
+  status: "<yellow>Aktualne cele: <gold><players> <yellow>| nagroda za każdy: <green><amount>"
+  status-none: "<gray>Event nie jest aktywny."
+  payout-failed: "<red>Nie udało się wypłacić nagrody: <error>"
